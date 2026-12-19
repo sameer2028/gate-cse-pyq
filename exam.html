@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GATE CSE PYQ - Exam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/analytics.js"></script>
+</head>
+<body>
+<div class="exam-page">
+  <header class="top-header">
+    <a class="logo" href="index.html" title="Home" style="text-decoration:none"><b>GATE</b>CSE<br>PYQ</a>
+    <div class="title-block">
+      <h1>GATE CSE PYQ</h1>
+      <div class="sub">Previous Year Questions &middot; Practice Test</div>
+    </div>
+  </header>
+  <div class="dark-bar">
+    <span id="paperName"></span>
+    <span class="links">
+      <a id="instrLink"><span class="ico info">i</span>Instructions</a>
+      <a id="paperLink"><span class="ico paper">&#9776;</span>Question Paper</a>
+    </span>
+  </div>
+
+  <div class="exam-body">
+    <!-- ============ LEFT: question area ============ -->
+    <div class="main-col" id="mainCol">
+      <div class="toolbar">
+        <span class="arrow">&#9664;</span>
+        <div class="tabs-strip"><div class="tab" id="paperTab"></div></div>
+        <span class="arrow">&#9654;</span>
+        <div class="calc-icon" id="calcBtn" title="Scientific Calculator">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="sections-row">
+        <span>Sections</span>
+        <span class="timer" id="timerBox">Time Left : <span id="timeLeft">00:00:00</span>
+          <button class="start-btn" id="startTimeBtn">Start Time</button></span>
+      </div>
+      <div class="section-tabs">
+        <span class="arrow" id="secLeft">&#9664;</span>
+        <div class="tabs-strip" id="sectionTabs"></div>
+        <span class="arrow" id="secRight">&#9654;</span>
+      </div>
+      <div class="qtype-row">
+        <span>Question Type: <b id="qType">MCQ</b></span>
+        <span>Marks for correct answer: <span class="green" id="qMarks">1</span> | Negative Marks: <span class="red" id="qNeg">0.33</span></span>
+      </div>
+      <div class="review-banner" id="reviewBanner" style="display:none">
+        <span>Review mode &ndash; your answers are shown against the answer key</span>
+        <button class="btn small" id="backResults">&laquo; Back to Results</button>
+      </div>
+      <div class="q-area" id="qArea">
+        <div class="q-box">
+          <div class="q-head" id="qHead">Question No. 1</div>
+          <div class="q-content">
+            <div class="q-img-wrap"><img class="q-img" id="qImg" alt="Question"></div>
+            <div id="response"></div>
+            <div class="details" id="details"></div>
+          </div>
+        </div>
+      </div>
+      <div class="results" id="results" style="display:none"></div>
+      <div class="bottom-bar" id="bottomBar">
+        <button class="btn" id="markBtn">Mark for Review &amp; Next</button>
+        <button class="btn" id="clearBtn">Clear Response</button>
+        <span class="spacer"></span>
+        <button class="btn" id="prevBtn">Previous</button>
+        <button class="btn primary" id="saveBtn">Save &amp; Next</button>
+      </div>
+    </div>
+
+    <!-- ============ RIGHT: candidate + palette ============ -->
+    <div class="side-col" id="sideCol">
+      <div class="collapse-handle" id="collapseBtn" title="Hide panel">&#8250;</div>
+      <div class="profile">
+        <div class="avatar">
+          <svg width="74" height="90" viewBox="0 0 74 90"><circle cx="37" cy="30" r="17" fill="#8a9bab"/><path d="M5 90c2-22 15-34 32-34s30 12 32 34z" fill="#8a9bab"/><path d="M31 56l6 16 6-16" fill="#fff"/><path d="M35 58l2 18 2-18z" fill="#334"/></svg>
+        </div>
+        <div class="name" id="candName">AIR 1</div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="section-bar" id="sectionBar"></div>
+      <div class="choose">Choose a Question</div>
+      <div class="palette" id="palette"></div>
+      <div class="side-foot"><button class="btn submit" id="submitBtn">Submit</button></div>
+    </div>
+  </div>
+  <div class="expand-handle" id="expandBtn" title="Show panel">&#8249;</div>
+  <div class="footer">GATE CSE PYQ &middot; Questions and solutions from <a href="https://gateoverflow.in" target="_blank" rel="noopener" style="color:#fff">GATE Overflow</a></div>
+</div>
+
+<!-- Calculator -->
+<div class="calc" id="calc"></div>
+
+<!-- Modals -->
+<div class="modal-bg" id="instrModal">
+  <div class="modal">
+    <div class="m-head"><span>Instructions</span><span class="x" data-close>&times;</span></div>
+    <div class="m-body" id="instrBody"></div>
+    <div class="m-foot"><button class="btn small primary" data-close>OK</button></div>
+  </div>
+</div>
+<div class="modal-bg" id="paperModal">
+  <div class="modal">
+    <div class="m-head"><span>Question Paper</span><span class="x" data-close>&times;</span></div>
+    <div class="m-body" id="paperBody"></div>
+    <div class="m-foot"><button class="btn small primary" data-close>Close</button></div>
+  </div>
+</div>
+<div class="modal-bg" id="submitModal">
+  <div class="modal" style="width:min(760px,92vw)">
+    <div class="m-head"><span>Exam Summary</span><span class="x" data-close>&times;</span></div>
+    <div class="m-body" id="submitBody"></div>
+    <div class="m-foot">
+      <button class="btn small" data-close>No, go back</button>
+      <button class="btn small primary" id="confirmSubmit">Yes, Submit</button>
+    </div>
+  </div>
+</div>
+
+<script src="data/questions.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calculator.js"></script>
+<script src="assets/exam.js"></script>
+</body>
+</html>

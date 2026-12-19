@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GATE CSE PYQ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/analytics.js"></script>
+</head>
+<body>
+<header class="top-header">
+  <div class="logo"><b>GATE</b>CSE<br>PYQ</div>
+  <div class="title-block">
+    <h1>GATE CSE PYQ</h1>
+    <div class="sub">Previous Year Questions &middot; Practice in a GATE-like exam interface</div>
+  </div>
+</header>
+<div class="dark-bar"><span>Home</span><span class="links"><a id="instrLink"><span class="ico info">i</span>Instructions</a></span></div>
+
+<div class="home-wrap">
+  <div class="card">
+    <div class="card-head">Start a Practice Test</div>
+    <div class="card-body">
+      <div class="field">
+        <label for="name">Candidate Name</label>
+        <input type="text" id="name" value="AIR 1" maxlength="30">
+      </div>
+      <div class="field">
+        <label for="subject">Subject</label>
+        <select id="subject"></select>
+      </div>
+      <div class="field">
+        <label for="subtopic">Subtopic</label>
+        <select id="subtopic"></select>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="order">Question Order</label>
+          <select id="order">
+            <option value="book">As in the book</option>
+            <option value="new">Newest year first</option>
+            <option value="old">Oldest year first</option>
+            <option value="random">Random</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="duration">Duration (minutes)</label>
+          <input type="number" id="duration" min="1" max="600" value="30">
+        </div>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="desc"> Include descriptive questions (no answer key, not scored)</label>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div class="home-actions">
+        <button class="btn primary" id="startBtn">Start Test &raquo;</button>
+      </div>
+      <div class="note">
+        Each question is shown exactly as it appears in the source PDF. Below every question you'll find its
+        details and a green <b>answer link</b> to the full discussion on GATE Overflow.
+        The timer starts only when you press <b>Start Time</b> in the exam screen.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="instrModal">
+  <div class="modal">
+    <div class="m-head"><span>Instructions</span><span class="x" data-close>&times;</span></div>
+    <div class="m-body" id="instrBody"></div>
+    <div class="m-foot"><button class="btn small primary" data-close>OK</button></div>
+  </div>
+</div>
+
+<div class="footer" style="position:fixed;bottom:0;left:0;right:0">GATE CSE PYQ &middot; Questions and solutions from <a href="https://gateoverflow.in" target="_blank" rel="noopener" style="color:#fff">GATE Overflow</a></div>
+
+<script src="data/questions.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
