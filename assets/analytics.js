@@ -1,6 +1,6 @@
 // Google Analytics 4 for GATE CSE PYQ.
 // Paste your Measurement ID below (GA Admin → Data streams → Web → Measurement ID).
-window.GA_MEASUREMENT_ID = 'G-XXXXXXXXXX';
+window.GA_MEASUREMENT_ID = 'G-11LZDDHTRE';
 
 (function () {
   const id = window.GA_MEASUREMENT_ID;
