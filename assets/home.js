@@ -32,9 +32,13 @@
     let marks = 0;
     ids.forEach((id) => { const q = D.questions[id]; c[q.type]++; if (q.type !== 'DESC') marks += q.marks; });
     if (!durTouched) durIn.value = Math.max(5, Math.ceil(ids.length * 3));
+    const st = GCP.progress.stats(ids);
     $('summary').innerHTML = ids.length
       ? `<b>${ids.length}</b> questions &nbsp;&middot;&nbsp; MCQ: ${c.MCQ} &nbsp; MSQ: ${c.MSQ} &nbsp; NAT: ${c.NAT}` +
-        (c.DESC ? ` &nbsp; Descriptive: ${c.DESC}` : '') + ` &nbsp;&middot;&nbsp; Total marks: <b>${marks}</b>`
+        (c.DESC ? ` &nbsp; Descriptive: ${c.DESC}` : '') + ` &nbsp;&middot;&nbsp; Total marks: <b>${marks}</b>` +
+        `<div class="summary-prog">Progress: <b class="tick">${st.solved}</b> solved` +
+        (st.wrong ? ` &middot; <b class="cross">${st.wrong}</b> wrong` : '') +
+        ` &middot; <b>${st.left}</b> left (${st.pct}%)</div>`
       : '<span class="red">No questions here. Tick "Include descriptive questions" or choose another subtopic.</span>';
     $('startBtn').disabled = !ids.length;
   }
@@ -66,5 +70,6 @@
     modal.classList.add('open');
   });
 
+  window.addEventListener('gcp-progress-change', update);
   fillSubtopics();
 })();

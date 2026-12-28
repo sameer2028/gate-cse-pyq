@@ -176,7 +176,12 @@
       ? `<a class="gbtn" href="${esc(q.url)}" target="_blank" rel="noopener">Answer Link &#8599;</a>` : '';
     const noKey = /^(N\/A|TBA|)$/i.test((q.answer || '').trim());
     const keyBtn = noKey ? '' : `<button class="gbtn key-toggle ${showKey ? 'shown' : ''}" data-key="${key}">${showKey ? 'Answer Key: ' + key : 'Answer Key'}</button>`;
-    return link + keyBtn;
+    const pst = GCP.progress.get(q.id);
+    const isSolved = pst === 'c' || pst === 's';
+    const solvedLabel = pst === 'c' ? '&#10004; Solved (Correct)' : pst === 's' ? '&#10004; Solved' : pst === 'w' ? 'Wrong &middot; Mark Solved' : 'Mark Solved';
+    const solvedCls = isSolved ? 'is-solved' : pst === 'w' ? 'is-wrong' : '';
+    const solvedBtn = `<button type="button" class="sbtn solved-toggle ${solvedCls}" data-qid="${esc(q.id)}" title="Toggle solved status in your progress tracker">${solvedLabel}</button>`;
+    return link + keyBtn + solvedBtn;
   }
 
   function renderResponse(q) {
@@ -300,6 +305,15 @@
   $('secRight').addEventListener('click', () => scrollStrip(250));
   $('details').addEventListener('click', (e) => {
     if (e.target.closest('a.gbtn')) track('answer_link_click', { question: Q[cur].q.exam, subject: subj.name });
+    const sb = e.target.closest('.solved-toggle');
+    if (sb) {
+      const q = Q[cur].q;
+      const curSt = GCP.progress.get(q.id);
+      const nextSt = curSt === 'c' || curSt === 's' ? null : 's';
+      GCP.progress.set(q.id, nextSt);
+      $('details').innerHTML = detailsHTML(q, Boolean($('details').querySelector('.key-toggle.shown')));
+      return;
+    }
     const t = e.target.closest('.key-toggle');
     if (!t) return;
     if (!t.classList.contains('shown')) track('answer_key_view', { question: Q[cur].q.exam, subject: subj.name });
@@ -377,11 +391,15 @@
     const per = Q.map(({ q }, i) => evaluate(q, saved[i]));
     let score = 0, total = 0;
     const c = { correct: 0, wrong: 0, skip: 0, unscored: 0, bonus: 0 };
+    const updates = {};
     per.forEach((r, i) => {
       c[r.res]++;
       score += r.m;
       if (r.res !== 'unscored') total += Q[i].q.marks;
+      if (r.res === 'correct' || r.res === 'bonus') updates[Q[i].q.id] = 'c';
+      else if (r.res === 'wrong') updates[Q[i].q.id] = 'w';
     });
+    GCP.progress.setMany(updates);
     results = { per, score, total, c };
     track('test_submit', { subject: subj.name, subtopic: tsel === 'all' ? 'All subtopics' : subs[0].name, score: +score.toFixed(2), total, correct: c.correct, wrong: c.wrong, skipped: c.skip, time_sec: usedSec, auto: remaining <= 0 });
     showResults();
@@ -422,6 +440,7 @@
         <div class="score-card">Time Taken<div class="v">${hms(usedSec)}</div></div>
       </div>
       ${c.unscored ? `<p class="muted">${c.unscored} question(s) have no answer key in the source and were not scored.</p>` : ''}
+      <p class="muted" style="margin:0 0 12px">Progress saved automatically &mdash; <button type="button" class="btn small" id="resultsTrackerBtn">View Progress Tracker</button></p>
       <div class="tbl-wrap"><table>
         <tr><th>Q.No.</th><th>Section</th><th>Exam</th><th>Type</th><th>Your Answer</th><th>Answer Key</th><th>Result</th><th>Marks</th><th></th><th>Link</th></tr>
         ${rows}
@@ -431,6 +450,7 @@
     renderSide();
   }
   $('results').addEventListener('click', (e) => {
+    if (e.target.closest('#resultsTrackerBtn')) { GCP.tracker.open(); return; }
     const b = e.target.closest('[data-review]');
     if (b) enterReview(+b.dataset.review);
   });

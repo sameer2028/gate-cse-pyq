@@ -5,6 +5,9 @@
 <title>GATE CSE PYQ</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+(function(){try{var t=localStorage.getItem('gcp-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <script src="assets/analytics.js?v=2"></script>
 </head>
 <body>
@@ -15,7 +18,7 @@
     <div class="sub">Previous Year Questions &middot; Practice in a GATE-like exam interface</div>
   </div>
 </header>
-<div class="dark-bar"><span>Home</span><span class="links"><a id="instrLink"><span class="ico info">i</span>Instructions</a></span></div>
+<div class="dark-bar"><span>Home</span><span class="links"><button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"></button><button type="button" id="progressLink" class="theme-toggle" aria-label="Open progress tracker"><span class="ico prog">&#10003;</span>Progress</button><a id="instrLink"><span class="ico info">i</span>Instructions</a></span></div>
 
 <div class="home-wrap">
   <div class="card">
@@ -62,6 +65,23 @@
       </div>
     </div>
   </div>
+  <div class="card home-progress" id="homeProgress"></div>
+</div>
+
+<div class="modal-bg" id="progressModal">
+  <div class="modal tr-modal">
+    <div class="m-head"><span>Progress Tracker</span><span class="x" data-close>&times;</span></div>
+    <div class="m-body" id="progressBody"></div>
+    <div class="m-foot tr-foot">
+      <div class="tr-foot-left">
+        <button type="button" class="btn small" id="trExportBtn">Export JSON</button>
+        <button type="button" class="btn small" id="trImportBtn">Import JSON</button>
+        <input type="file" id="trImportInput" accept="application/json,.json" hidden>
+        <button type="button" class="btn small tr-danger" id="trResetAllBtn">Reset All</button>
+      </div>
+      <button type="button" class="btn small primary" data-close>Close</button>
+    </div>
+  </div>
 </div>
 
 <div class="modal-bg" id="instrModal">
@@ -76,6 +96,7 @@
 
 <script src="data/questions.js"></script>
 <script src="assets/common.js"></script>
+<script src="assets/tracker.js"></script>
 <script src="assets/home.js"></script>
 </body>
 </html>
