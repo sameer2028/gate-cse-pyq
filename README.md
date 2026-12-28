@@ -29,7 +29,7 @@ python3 extract.py ~/Downloads/filter1_volume1.pdf ~/Downloads/filter1_volume2.p
 
 ## Files
 
-| Path | What it is |
+| Path | What it is
 |---|---|
 | `index.html` | Home page: candidate name, subject, subtopic, order, duration |
 | `exam.html` | Exam screen: sections, palette, timer, calculator, results, review |
